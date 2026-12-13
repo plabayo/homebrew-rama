@@ -28,7 +28,12 @@ jobs:
         run: brew config
 
       - name: Tap checkout
-        run: brew tap --custom-remote plabayo/rama "${GITHUB_WORKSPACE}"
+        run: |
+          brew tap --custom-remote plabayo/rama "${GITHUB_WORKSPACE}"
+          # Scope trust to the formulae being tested on this hosted runner.
+          for formula in Formula/rama*.rb; do
+            brew trust --formula "plabayo/rama/$(basename "$formula" .rb)"
+          done
 
       - name: Style
         run: |
